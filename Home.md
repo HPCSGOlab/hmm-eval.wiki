@@ -10,6 +10,8 @@ The custom kernel is located on cci9xvlwp3lws:/build. In this directory I have a
 
 # Driver
 
+Our work starts when the UVM Driver batches faults together to be processed. Since managed memory and HMM do without explicit memory management, the driver has to work things out from here. When we get a fault we can start to manage it.
+
 The majority of our driver work is in [uvm_hmm.c](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/main/kernel-open/nvidia-uvm/uvm_hmm.c). The driver can be build by navigating to the kernel-open dir and using 'make', then we can 'sudo rmmod nvidia-uvm' and 'sudo insmod nvidia-uvm' any errors will show in 'dmesg' and it is important to triple check your work before running an application because it is really easy to crash when adjusting driver code.
 
 The flow of work during a migration looks like this for HMM:
